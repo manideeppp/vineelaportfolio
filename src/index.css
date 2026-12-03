@@ -1,28 +1,29 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-blush: #F8DDE5;
-  --color-pastel: #F4C8D5;
-  --color-powder: #FCEBF0;
-  --color-rosegold: #C9919E;
-  --color-rosegold-light: #DFB5BE;
-  --color-rosegold-dark: #A66E7C;
-  --color-ivory: #FFF9F6;
-  --color-champagne: #E8D5C5;
-  --color-dustyrose: #DDA6B5;
-  --color-mauve: #795563;
-  --color-mauve-dark: #4E353F;
+  --color-ivory: #FAF6F2;
+  --color-champagne: #E9D7D0;
+  --color-dustyrose: #C49A9E;
+  --color-mauve: #98717D;
+  --color-plum: #49343F;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FFF9F6;
-    color: #795563;
+    background-color: #FAF6F2;
+    color: #49343F;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html.dark {
+    background-color: #2B1E25;
+    color: #FAF6F2;
   }
 
   h1, h2, h3, h4, .font-serif {
@@ -30,62 +31,107 @@
   }
 }
 
-/* Custom Glassmorphism & Rose Gold Utilities */
-.glass-panel {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 249, 246, 0.72) 0%,
-    rgba(252, 235, 240, 0.48) 100%
-  );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(201, 145, 158, 0.32);
-  box-shadow:
-    0 20px 50px -12px rgba(121, 85, 99, 0.12),
-    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+/* Light Theme: Pure Soft Pink & White */
+html:not(.dark),
+html:not(.dark) body,
+html:not(.dark) .bg-\[\#FFF9F7\] {
+  background-color: #FFFFFF !important;
 }
 
-.glass-panel-rose {
-  background: linear-gradient(
-    135deg,
-    rgba(248, 221, 229, 0.65) 0%,
-    rgba(255, 249, 246, 0.45) 100%
-  );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(201, 145, 158, 0.42);
-  box-shadow:
-    0 24px 60px -15px rgba(201, 145, 158, 0.25),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+html:not(.dark) .bg-\[\#F6E5E9\]\/18 {
+  background-color: #FDF2F6 !important;
 }
 
-.rose-gold-text {
-  background: linear-gradient(135deg, #795563 0%, #C9919E 45%, #A66E7C 75%, #795563 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+html:not(.dark) .text-\[\#513843\] {
+  color: #4A333D !important;
 }
 
-.rose-gold-border {
-  border: 1px solid rgba(201, 145, 158, 0.45);
+html:not(.dark) .text-\[\#95727F\] {
+  color: #8E6876 !important;
 }
 
-.rose-gold-glow {
-  box-shadow: 0 0 35px rgba(201, 145, 158, 0.28);
+html:not(.dark) .text-\[\#C88F9F\] {
+  color: #D98FA6 !important;
+}
+
+html:not(.dark) .border-\[\#EFD9DE\] {
+  border-color: #F6DCE4 !important;
+}
+
+/* Dark Theme Deep Plum & Soft Pink */
+html.dark body,
+html.dark .bg-\[\#FFF9F7\],
+html.dark .bg-white\/75,
+html.dark .bg-white\/70 {
+  background-color: #2B1E25 !important;
+}
+
+html.dark .text-\[\#513843\],
+html.dark .text-\[\#513843\]\/90,
+html.dark .text-\[\#513843\]\/85 {
+  color: #FAF6F2 !important;
+}
+
+html.dark .text-\[\#95727F\] {
+  color: #E9D7D0 !important;
+}
+
+html.dark .text-\[\#C88F9F\] {
+  color: #C49A9E !important;
+}
+
+html.dark .border-\[\#EFD9DE\] {
+  border-color: #49343F !important;
+}
+
+html.dark header {
+  background-color: rgba(43, 30, 37, 0.9) !important;
+  border-color: #49343F !important;
+}
+
+html.dark .luxury-card,
+html.dark .luxury-card-blush {
+  background: rgba(34, 24, 29, 0.85) !important;
+  border-color: #3B2931 !important;
+}
+
+.luxury-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #EFD9DE;
+  box-shadow: 0 12px 32px -12px rgba(81, 56, 67, 0.06);
+}
+
+.luxury-card-blush {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(246, 229, 233, 0.55) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #EFD9DE;
+  box-shadow: 0 14px 36px -12px rgba(200, 143, 159, 0.14);
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFF9F6;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #F4C8D5, #C9919E);
+  background: #C88F9F;
   border-radius: 9999px;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

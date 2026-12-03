@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Sparkles } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { HeroWorkspace3D } from '../canvas/HeroWorkspace3D';
 
 export const HeroSection: React.FC = () => {
@@ -11,73 +11,88 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center pt-28 pb-16 px-6 md:px-12 lg:px-20 overflow-hidden"
+      className="relative min-h-[92vh] flex items-center pt-28 pb-16 px-6 md:px-12 lg:px-16"
     >
-      {/* Subtle Ambient Rose Gradient Glows */}
-      <div className="absolute top-20 left-10 w-80 h-80 bg-[#F4C8D5]/35 rounded-full blur-[110px] pointer-events-none" />
-      <div className="absolute bottom-16 right-12 w-96 h-96 bg-[#E8D5C5]/40 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-        {/* Left Side: Personal Introduction & Typography */}
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        {/* Left Column — Professional Introduction */}
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6 z-10 space-y-6"
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6 space-y-6"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs font-semibold tracking-widest uppercase text-[#A66E7C]"
-          >
-            <Sparkles size={14} className="text-[#C9919E]" />
-            <span>Management Trainee · APPCC</span>
-          </motion.div>
+          <p className="text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#95727F]">
+            MANAGEMENT TRAINEE · APPCC
+          </p>
 
-          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] text-[#4E353F]">
+          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.06] text-[#513843]">
             Hello, I&apos;m{' '}
-            <span className="block mt-1 italic font-bold rose-gold-text tracking-tight">
-              VINEELA.
+            <span className="block mt-1 italic font-semibold text-[#C88F9F]">
+              Vineela.
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base font-semibold tracking-wide text-[#A66E7C] uppercase">
-            Finance Professional &nbsp;|&nbsp; Financial Analysis &nbsp;|&nbsp; SAP AP &nbsp;|&nbsp; MBA Finance
+          <div className="space-y-1">
+            <p className="text-base sm:text-lg font-semibold text-[#513843]">
+              Finance &amp; Accounting Professional
+            </p>
+            <p className="text-xs sm:text-sm font-medium tracking-wide text-[#95727F]">
+              Financial Operations · SAP FICO · Accounts Payable · Financial Analysis
+            </p>
+          </div>
+
+          <p className="text-base sm:text-lg text-[#95727F] leading-relaxed max-w-xl">
+            Transforming financial data into meaningful insights through analytical thinking and
+            effective financial management.
           </p>
 
-          <p className="text-base sm:text-lg text-[#795563]/90 leading-relaxed max-w-xl">
-            Turning financial data into meaningful insights through analytical thinking,
-            financial management and strategic decision-making.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-4 pt-1">
             <button
               onClick={() => scrollTo('about')}
-              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#C9919E] to-[#A66E7C] text-[#FFF9F6] font-medium text-sm shadow-[0_12px_30px_rgba(201,145,158,0.4)] hover:shadow-[0_16px_36px_rgba(166,110,124,0.5)] hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#513843] text-[#FFF9F7] font-medium text-sm hover:bg-[#C88F9F] transition-colors cursor-pointer"
             >
               <span>Explore My Journey</span>
               <ArrowDownRight
-                size={18}
+                size={17}
                 className="group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"
               />
             </button>
 
             <button
               onClick={() => scrollTo('contact')}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full glass-panel text-[#795563] font-medium text-sm hover:bg-[#F8DDE5]/60 hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#EFD9DE] bg-white/75 text-[#513843] font-medium text-sm hover:bg-[#F6E5E9] transition-colors cursor-pointer"
             >
               Let&apos;s Connect
             </button>
           </div>
+
+          {/* Subtle Supporting Information */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#EFD9DE]">
+            <div>
+              <p className="text-xs font-semibold text-[#513843]">MBA Finance</p>
+              <p className="text-[11px] text-[#95727F] mt-0.5">SRM IST Chennai</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-[#513843]">9.4/10 GPA</p>
+              <p className="text-[11px] text-[#95727F] mt-0.5">Academic Distinction</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-[#513843]">SAP FICO / AP</p>
+              <p className="text-[11px] text-[#95727F] mt-0.5">Accounts Payable</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-[#513843]">Finance &amp; Accounting</p>
+              <p className="text-[11px] text-[#95727F] mt-0.5">End-to-End Operations</p>
+            </div>
+          </div>
         </motion.div>
 
-        {/* Right Side: Immersive 3D Financial Workspace */}
+        {/* Right Column — Clean 3D Financial Monitor */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6 z-10"
+          transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6"
         >
           <HeroWorkspace3D />
         </motion.div>
